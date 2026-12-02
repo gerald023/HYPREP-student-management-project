@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hyprep Student Management System</title>
+  <meta name="description" content="Attendance sign-in, study materials, assignments and grades for Hyprep students, instructors and admins." />
+
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body id="top" class="bg-base-100 text-base-content">
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="sticky top-0 z-30 bg-base-100/90 backdrop-blur border-b border-base-200">
+    <div class="navbar max-w-6xl mx-auto px-4">
+      <div class="navbar-start">
+        <!-- Mobile menu -->
+        <div class="dropdown">
+          <div tabindex="0" role="button" class="btn btn-ghost lg:hidden" aria-label="Open menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+            </svg>
+          </div>
+          <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-10 mt-3 w-52 p-2 shadow">
+            <li><a class="font-bold" href="#features">Features</a></li>
+            <li><a class="font-bold  " href="#how">How it works</a></li>
+            <li><a class="font-bold " href="#roles">Who it's for</a></li>
+            <li><a class="font-bold " href="#schedule">Schedule</a></li>
+            <li><a class="font-bold " href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <a href="#top" class="btn btn-ghost text-xl font-bold">Hyprep<span class="text-primary">SMS</span></a>
+      </div>
+
+      <!-- Desktop menu -->
+      <div class="navbar-center hidden lg:flex">
+        <ul class="menu menu-horizontal px-1">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#roles">Who it's for</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="navbar-end">
+        <a href="./login.html" class="btn btn-primary">Sign in</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="bg-gradient-to-b from-primary/10 to-base-100">
+      <div class="max-w-6xl mx-auto px-4 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="badge badge-primary badge-outline mb-4">Hyprep Teaching Centre</span>
+          <h1 class="text-4xl lg:text-5xl font-extrabold leading-tight">
+            Attendance, learning materials and grades in one place.
+          </h1>
+          <p class="mt-5 text-lg text-base-content/70 max-w-xl">
+            Sign in to class with a daily code, find your study materials, submit assignments
+            and track your attendance and scores, all from your phone or laptop.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="/login.html" class="btn btn-primary btn-lg">Sign in to your account</a>
+            <a href="#how" class="btn btn-outline btn-lg">See how it works</a>
+          </div>
+          <p class="mt-4 text-sm text-base-content/60">
+            Accounts are created by the centre admin. There is no public sign-up.
+          </p>
+        </div>
+
+        <!-- Product preview (sample only) -->
+        <div class="card bg-base-100 shadow-xl border border-base-200">
+          <div class="card-body">
+            <div class="flex items-center justify-between">
+              <h2 class="card-title text-base">Today's session</h2>
+              <span class="badge badge-ghost">Sample view</span>
+            </div>
+            <div class="mt-2">
+              <p class="font-semibold">Batch A, Morning</p>
+              <p class="text-sm text-base-content/60">Starts at 9:00 AM</p>
+            </div>
+
+            <label class="form-control mt-4">
+              <span class="text-sm mb-1">Enter today's code</span>
+              <input type="text" value="••••••" disabled class="input input-bordered w-full" />
+            </label>
+            <button class="btn btn-primary mt-3 pointer-events-none">Sign in to session</button>
+
+            <div class="divider my-3"></div>
+
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-base-content/70">Your attendance</span>
+              <span class="font-semibold">Present</span>
+            </div>
+            <progress class="progress progress-primary w-full mt-2" value="90" max="100"></progress>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section id="features" class="max-w-6xl mx-auto px-4 py-16 lg:py-20">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-3xl font-bold">Everything the centre needs</h2>
+        <p class="mt-3 text-base-content/70">
+          Built around how Hyprep actually runs: two batches, morning and afternoon sessions.
+        </p>
+      </div>
+
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="card bg-base-100 border border-base-200 shadow-sm">
+          <div class="card-body">
+            <h3 class="card-title">Daily code sign-in</h3>
+            <p class="text-base-content/70">The admin generates a fresh code for each session. Students sign in with it, and late sign-ins are marked automatically.</p>
+          </div>
+        </div>
+
+        <div class="card bg-base-100 border border-base-200 shadow-sm">
+          <div class="card-body">
+            <h3 class="card-title">Attendance records</h3>
+            <p class="text-base-content/70">See your attendance percentage at any time. Admins get daily and per-student reports, and can import fingerprint device records.</p>
+          </div>
+        </div>
+
+        <div class="card bg-base-100 border border-base-200 shadow-sm">
+          <div class="card-body">
+            <h3 class="card-title">Study materials</h3>
+            <p class="text-base-content/70">Slides, PDFs and links shared by your instructors, available to the batch they were shared with.</p>
+          </div>
+        </div>
+
+        <div class="card bg-base-100 border border-base-200 shadow-sm">
+          <div class="card-body">
+            <h3 class="card-title">Assignments and projects</h3>
+            <p class="text-base-content/70">Receive tasks, submit before the deadline, and read your instructor's feedback.</p>
+          </div>
+        </div>
+
+        <div class="card bg-base-100 border border-base-200 shadow-sm">
+          <div class="card-body">
+            <h3 class="card-title">Grades</h3>
+            <p class="text-base-content/70">Your scores for every graded project and assignment, visible only to you and your instructors.</p>
+          </div>
+        </div>
+
+        <div class="card bg-base-100 border border-base-200 shadow-sm">
+          <div class="card-body">
+            <h3 class="card-title">Stipend records</h3>
+            <p class="text-base-content/70">The admin records stipend payments based on attendance, and you can see your own payment history.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section id="how" class="bg-base-200">
+      <div class="max-w-6xl mx-auto px-4 py-16 lg:py-20">
+        <div class="text-center max-w-2xl mx-auto">
+          <h2 class="text-3xl font-bold">How it works</h2>
+          <p class="mt-3 text-base-content/70">From class day to your records in four steps.</p>
+        </div>
+
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="text-center">
+            <div class="w-12 h-12 mx-auto rounded-full bg-primary text-primary-content flex items-center justify-center text-xl font-bold">1</div>
+            <h3 class="mt-4 font-semibold">Sign in to your account</h3>
+            <p class="mt-1 text-sm text-base-content/70">Use the email and password the centre gave you.</p>
+          </div>
+          <div class="text-center">
+            <div class="w-12 h-12 mx-auto rounded-full bg-primary text-primary-content flex items-center justify-center text-xl font-bold">2</div>
+            <h3 class="mt-4 font-semibold">Get the session code</h3>
+            <p class="mt-1 text-sm text-base-content/70">The admin shares the code for your session when class starts.</p>
+          </div>
+          <div class="text-center">
+            <div class="w-12 h-12 mx-auto rounded-full bg-primary text-primary-content flex items-center justify-center text-xl font-bold">3</div>
+            <h3 class="mt-4 font-semibold">Enter or scan it</h3>
+            <p class="mt-1 text-sm text-base-content/70">Your attendance is recorded as present or late.</p>
+          </div>
+          <div class="text-center">
+            <div class="w-12 h-12 mx-auto rounded-full bg-primary text-primary-content flex items-center justify-center text-xl font-bold">4</div>
+            <h3 class="mt-4 font-semibold">Learn and track progress</h3>
+            <p class="mt-1 text-sm text-base-content/70">Open materials, submit work and watch your attendance and scores.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ROLES ============ -->
+    <section id="roles" class="max-w-6xl mx-auto px-4 py-16 lg:py-20">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-3xl font-bold">Built for three kinds of users</h2>
+        <p class="mt-3 text-base-content/70">Everyone sees only what they need.</p>
+      </div>
+
+      <div class="mt-12 grid md:grid-cols-3 gap-6">
+        <div class="card border border-base-200 shadow-sm">
+          <div class="card-body">
+            <h3 class="card-title">Students</h3>
+            <ul class="list-disc pl-5 space-y-1 text-base-content/70">
+              <li>Sign in to sessions with the daily code</li>
+              <li>View your batch schedule and materials</li>
+              <li>Submit assignments and read feedback</li>
+              <li>Track attendance, scores and stipends</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card border border-base-200 shadow-sm">
+          <div class="card-body">
+            <h3 class="card-title">Instructors</h3>
+            <ul class="list-disc pl-5 space-y-1 text-base-content/70">
+              <li>See the students in your own classes</li>
+              <li>Upload study materials</li>
+              <li>Create assignments and projects</li>
+              <li>Grade submissions with feedback</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card border border-base-200 shadow-sm">
+          <div class="card-body">
+            <h3 class="card-title">Admins</h3>
+            <ul class="list-disc pl-5 space-y-1 text-base-content/70">
+              <li>Manage students, batches and instructors</li>
+              <li>Generate session codes and review attendance</li>
+              <li>Import fingerprint device records</li>
+              <li>Record stipends and export reports</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCHEDULE ============ -->
+    <section id="schedule" class="bg-base-200">
+      <div class="max-w-4xl mx-auto px-4 py-16 lg:py-20">
+        <div class="text-center">
+          <h2 class="text-3xl font-bold">Class schedule</h2>
+          <p class="mt-3 text-base-content/70">Each batch has a morning and an afternoon session.</p>
+        </div>
+
+        <div class="mt-10 overflow-x-auto rounded-box bg-base-100 border border-base-300">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Batch</th>
+                <th>Class days</th>
+                <th>Morning session</th>
+                <th>Afternoon session</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold">Batch A</td>
+                <td>Monday and Wednesday</td>
+                <td>9:00 AM</td>
+                <td>1:00 PM</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Batch B</td>
+                <td>Tuesday and Thursday</td>
+                <td>9:00 AM</td>
+                <td>1:00 PM</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="max-w-3xl mx-auto px-4 py-16 lg:py-20">
+      <h2 class="text-3xl font-bold text-center">Frequently asked questions</h2>
+
+      <div class="mt-10 space-y-3">
+        <div class="collapse collapse-arrow bg-base-200">
+          <input type="radio" name="faq" checked="checked" />
+          <div class="collapse-title font-semibold">How do I get an account?</div>
+          <div class="collapse-content text-base-content/70">
+            <p>The centre admin creates your account and sends you an invite. There is no public sign-up.</p>
+          </div>
+        </div>
+
+        <div class="collapse collapse-arrow bg-base-200">
+          <input type="radio" name="faq" />
+          <div class="collapse-title font-semibold">I forgot my password. What do I do?</div>
+          <div class="collapse-content text-base-content/70">
+            <p>Use the password reset option on the sign-in page, or ask the admin to help you.</p>
+          </div>
+        </div>
+
+        <div class="collapse collapse-arrow bg-base-200">
+          <input type="radio" name="faq" />
+          <div class="collapse-title font-semibold">What if I sign in late?</div>
+          <div class="collapse-content text-base-content/70">
+            <p>Signing in shortly after the session starts is marked as late. After the sign-in window closes, the code stops working and the admin has to correct your record.</p>
+          </div>
+        </div>
+
+        <div class="collapse collapse-arrow bg-base-200">
+          <input type="radio" name="faq" />
+          <div class="collapse-title font-semibold">Can other students see my scores?</div>
+          <div class="collapse-content text-base-content/70">
+            <p>No. You see only your own scores. Instructors see the students in their own classes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CALL TO ACTION ============ -->
+    <section class="bg-primary text-primary-content">
+      <div class="max-w-4xl mx-auto px-4 py-14 text-center">
+        <h2 class="text-3xl font-bold">Ready for class?</h2>
+        <p class="mt-3 opacity-90">Sign in to see your schedule, materials and records.</p>
+        <a href="/login.html" class="btn btn-lg mt-6 bg-base-100 text-primary border-none hover:bg-base-200">Sign in</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer footer-center p-8 bg-base-200 text-base-content/70">
+    <aside>
+      <p class="font-bold text-base-content text-lg">Hyprep<span class="text-primary">SMS</span></p>
+      <p>Hyprep Teaching Centre Student Management System</p>
+      <p>&copy; <span id="year"></span> All rights reserved.</p>
+    </aside>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

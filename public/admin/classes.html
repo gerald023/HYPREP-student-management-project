@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Classes | Hyprep SMS</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-base-200 min-h-screen">
+  <div class="drawer lg:drawer-open">
+    <input id="nav-toggle" type="checkbox" class="drawer-toggle" />
+    <div class="drawer-content flex flex-col">
+      <header id="topbar"></header>
+      <main class="p-4 lg:p-6 space-y-6">
+        <form id="add-form" class="card bg-base-100 shadow">
+  <div class="card-body sm:flex-row sm:items-end gap-3">
+    <label class="block flex-1">
+      <span class="text-sm">Class name</span>
+      <input name="name" placeholder="Batch A Morning" class="input input-bordered w-full" />
+    </label>
+    <label class="block">
+      <span class="text-sm">Batch</span>
+      <select name="batch" class="select select-bordered"><option>A</option><option>B</option></select>
+    </label>
+    <label class="block">
+      <span class="text-sm">Section</span>
+      <select name="section" class="select select-bordered">
+        <option value="morning">Morning</option><option value="afternoon">Afternoon</option>
+      </select>
+    </label>
+    <button class="btn btn-primary">Add class</button>
+  </div>
+</form>
+
+<div class="overflow-x-auto bg-base-100 rounded-box shadow">
+  <table class="table">
+    <thead><tr><th>Name</th><th>Batch</th><th>Section</th><th>Students</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+      </main>
+    </div>
+    <aside id="sidebar" class="drawer-side z-40"></aside>
+  </div>
+  <script type="module">
+    import { api } from '/js/api.js';
+import { initAdmin } from '/js/adminLayout.js';
+import { esc, toast, confirmAction } from '/js/ui.js';
+
+await initAdmin('classes', 'Classes');
+const rows = document.getElementById('rows');
+const form = document.getElementById('add-form');
+
+async function load() {
+  try {
+    const { data } = await api('/classes');   // [{ id, name, batch, section, student_count }]
+    rows.innerHTML = data.length ? data.map((c) => `
+      <tr>
+        <td class="font-medium">${esc(c.name)}</td>
+        <td>${esc(c.batch)}</td>
+        <td class="capitalize">${esc(c.section)}</td>
+        <td>${c.student_count}</td>
+        <td class="space-x-2 text-right">
+          <button class="btn btn-xs" data-rename="${esc(c.id)}" data-name="${esc(c.name)}">Rename</button>
+          <button class="btn btn-xs btn-error btn-outline" data-delete="${esc(c.id)}">Delete</button>
+        </td>
+      </tr>`).join('')
+      : '<tr><td colspan="5" class="py-6 text-center text-base-content/60">No classes yet</td></tr>';
+  } catch (err) { toast(err.message, 'error'); }
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = form.name.value.trim();
+  if (name.length < 2) return toast('Enter a class name', 'error');
+  try {
+    await api('/classes', { method: 'POST', body: { name, batch: form.batch.value, section: form.section.value } });
+    form.reset();
+    toast('Class added');
+    load();
+  } catch (err) { toast(err.message, 'error'); }
+});
+
+rows.addEventListener('click', async (e) => {
+  const rename = e.target.dataset.rename;
+  const del = e.target.dataset.delete;
+  try {
+    if (rename) {
+      const name = window.prompt('New class name', e.target.dataset.name);
+      if (!name || !name.trim()) return;
+      await api(`/classes/${rename}`, { method: 'PATCH', body: { name: name.trim() } });
+      toast('Class renamed');
+      load();
+    } else if (del) {
+      if (!(await confirmAction('Delete this class?'))) return;
+      await api(`/classes/${del}`, { method: 'DELETE' });   // server refuses if students remain
+      toast('Class deleted');
+      load();
+    }
+  } catch (err) { toast(err.message, 'error'); }
+});
+
+load();
+  </script>
+</body>
+</html>

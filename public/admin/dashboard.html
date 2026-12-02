@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard | Hyprep SMS</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-base-200 min-h-screen">
+  <div class="drawer lg:drawer-open">
+    <input id="nav-toggle" type="checkbox" class="drawer-toggle" />
+    <div class="drawer-content flex flex-col">
+      <header id="topbar"></header>
+      <main class="p-4 lg:p-6 space-y-6">
+        <div class="stats shadow bg-base-100">
+  <div class="stat"><div class="stat-title">Total students</div><div id="total" class="stat-value">-</div></div>
+  <div class="stat"><div class="stat-title">Classes</div><div id="class-count" class="stat-value">-</div></div>
+</div>
+<div class="card bg-base-100 shadow">
+  <div class="card-body">
+    <h2 class="card-title text-base">Students per class</h2>
+    <div id="per-class" class="space-y-2"></div>
+  </div>
+</div>
+      </main>
+    </div>
+    <aside id="sidebar" class="drawer-side z-40"></aside>
+  </div>
+  <script type="module">
+    import { api } from '/js/api.js';
+import { initAdmin } from '/js/adminLayout.js';
+import { esc, toast } from '/js/ui.js';
+
+await initAdmin('dashboard', 'Dashboard');
+
+try {
+  const d = await api('/dashboard');   // { total_students, classes: [{ id, name, student_count }] }
+  document.getElementById('total').textContent = d.total_students;
+  document.getElementById('class-count').textContent = d.classes.length;
+  document.getElementById('per-class').innerHTML = d.classes.length
+    ? d.classes.map((c) => `
+        <div class="flex items-center justify-between border-b border-base-200 py-2">
+          <span>${esc(c.name)}</span><span class="badge badge-primary">${c.student_count}</span>
+        </div>`).join('')
+    : '<p class="text-base-content/60">No classes yet.</p>';
+} catch (err) { toast(err.message, 'error'); }
+  </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Roboto+Slab:wght@600;700&display=swap');
+
+:root { --brand: #6a4ee6; --brand-dark: #5a3fd1; }
+
+body { font-family: 'Poppins', sans-serif; }
+.font-heading { font-family: 'Roboto Slab', serif; }
+
+/* Left purple panel */
+.auth-panel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #5b3fa8 0%, #6d4fc4 45%, #7c5fd0 100%);
+}
+.auth-panel::before {
+  content: '';
+  position: absolute;
+  top: -10%; right: -25%;
+  width: 70%; height: 55%;
+  background: linear-gradient(120deg, rgba(214, 120, 200, .5), rgba(124, 80, 200, 0));
+  transform: rotate(-20deg);
+  border-radius: 999px;
+  filter: blur(8px);
+}
+.blob-stage { position: absolute; inset: 0; pointer-events: none; }
+.blob { position: absolute; }
+.blob-a {
+  width: 230px; height: 260px; top: 80px; left: 100px;
+  border-radius: 58% 42% 55% 45% / 50% 55% 45% 50%;
+  background: radial-gradient(circle at 30% 25%, #a994f5 0%, #6d4fc4 55%, #4a3190 100%);
+  box-shadow: inset -18px -22px 40px rgba(30, 15, 90, .45), 0 30px 50px rgba(30, 15, 90, .3);
+}
+.blob-b {
+  width: 120px; height: 130px; top: 140px; left: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #8f7bec, #5a3fb0 70%);
+  box-shadow: inset -10px -12px 24px rgba(30, 15, 90, .45);
+}
+.blob-c {
+  width: 250px; height: 120px; top: 230px; left: 120px;
+  border-radius: 50% 50% 55% 45% / 40% 45% 55% 60%;
+  background: linear-gradient(160deg, #8c78e8, #5638a6);
+  box-shadow: inset -14px -16px 30px rgba(30, 15, 90, .45), 0 24px 40px rgba(30, 15, 90, .25);
+}
+
+/* Form pieces */
+.field {
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  background: #fff;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.field::placeholder { color: #94a3b8; }
+.field:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(106, 78, 230, .15); }
+
+.btn-brand {
+  width: 100%;
+  background: var(--brand);
+  color: #fff;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-weight: 500;
+  transition: background .15s;
+}
+.btn-brand:hover { background: var(--brand-dark); }
+.btn-brand:disabled { opacity: .6; cursor: not-allowed; }
+
+.link-brand { color: var(--brand); }
+.link-brand:hover { text-decoration: underline; }
